@@ -7,10 +7,10 @@
 4. Open the Simulator project, and update all WPILib references from AppVeyor. Also update the MonoGame references from NuGet if newer ones have been pushed. Commit and build it.
 
 5. Download all packages and symbols from AppVeyor (except for MonoGame, get it from NuGet, and we don't need symbols). This should be a list of 4 packages (8 total files) not including MonoGame.
-* NetworkTables
-* WPILib
-* WPILib.Extras
-* MonoGameSimulator
+    * NetworkTables
+    * WPILib
+    * WPILib.Extras
+    * MonoGameSimulator
 
 6. Upload all packages and symbols to NuGet.
 
