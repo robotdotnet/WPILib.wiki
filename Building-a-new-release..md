@@ -1,12 +1,12 @@
-1. Update native libraries in the WPILib and NetworkTablesCore. WPILib builds have to be custom compiled. I'm going to work on instructions for this. The HAL does not get updated too often so most releases will be the same anyway. ntcore libraries for the RoboRIO can be [found here](http://frcjenkins.wpi.edu/view/ntcore/job/ntcore-arm/), and desktop binaries can be [found here](http://frcjenkins.wpi.edu/view/ntcore/job/ntcore-desktop-platforms/). Arm builds other then the RoboRIO have to be build manually. Instructions for this are found in the NetworkTablesCore repository.
+1. Update native libraries in the WPILib and NetworkTablesCore. WPILib builds have to be custom compiled. I'm going to work on instructions for this. The HAL does not get updated too often so most releases will be the same anyway. ntcore libraries for the RoboRIO can be [found here](http://frcjenkins.wpi.edu/view/ntcore/job/ntcore-arm/), and desktop binaries can be [found here](http://frcjenkins.wpi.edu/view/ntcore/job/ntcore-desktop-platforms/). Arm builds other then the RoboRIO have to be built manually. Instructions for this are found in the NetworkTablesCore repository.
 
 2. Commit all changes to NetworkTablesCore, and let AppVeyor build it.
 
 3. Open the WPILib project, and update the NetworkTablesCore nuget package to be the newest one from AppVeyor. Commit and push the WPILib, and let AppVeyor build it. If NetworkTablesCore has not been updates since last release, changes to it can be skipped.
 
-4. Open the Simulator project, and update all WPILib references from AppVeyor. Also update the MonoGame references from NuGet if newer ones have been pushed. Commit and build it.
+4. Open the Simulator project, and update all WPILib references from AppVeyor. The nuspec file also needs to get updated with the correct WPILib version. Also update the MonoGame references from NuGet if newer ones have been pushed. Commit and build it.
 
-5. Download all packages and symbols from AppVeyor (except for MonoGame, get it from NuGet, and we don't need symbols). This should be a list of 4 packages (8 total files) not including MonoGame.
+5. Download all packages and symbols from AppVeyor (except for MonoGame, get it from NuGet, and we don't need symbols). The MonoGameSimulator does not have symblols. This should be a list of 4 packages (7 total files) not including MonoGame.
     * NetworkTables
     * WPILib
     * WPILib.Extras
@@ -29,12 +29,10 @@ That's all you need to generate a new release. We can also update the extension 
 
 1. With the solution closed, copy all of the downloaded nupkg files into the extension.
 
-2. Update the Nuget references in all of the templates.
-
-3. Update the content files in the Extension project. The files must be included in the VSIX in order to work properly.
+2. Run the ExtensionPatcher, which will patch the package versions into their correct locations.
 
 4. Open the solution, and update the version number of the vsix.
 
 5. Build the solution, and test it.
 
-6. Upload the VSIX to the Visual Studio Gallery.
+6. Push to AppVeyor, let it build, and grab the Vsix from there. Push that to the visual studio gallery.
