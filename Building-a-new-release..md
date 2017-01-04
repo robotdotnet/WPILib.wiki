@@ -1,3 +1,5 @@
+See Create Releases for up to date references.
+
 1. Update native libraries in the WPILib and NetworkTablesCore. WPILib builds have to be custom compiled. I'm going to work on instructions for this. The HAL does not get updated too often so most releases will be the same anyway. ntcore libraries for the RoboRIO can be [found here](http://frcjenkins.wpi.edu/view/ntcore/job/ntcore-arm/), and desktop binaries can be [found here](http://frcjenkins.wpi.edu/view/ntcore/job/ntcore-desktop-platforms/). Arm builds other then the RoboRIO have to be built manually. Instructions for this are found in the NetworkTablesCore repository.
 
 2. Commit all changes to NetworkTablesCore, and let AppVeyor build it.
